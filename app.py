@@ -1537,7 +1537,10 @@ if st.button("▶ ประมวลผลทั้งฉบับ (9.3 + CR/C)"
 
         # ---------- ส่วน CR/C ----------
         _stat.write("🛰️ ส่วน CR/C: 9.7 / 9.12 / 9.12A / 9.21 / 9.14 (คำนวณ pfd)")
-        crc_portal = [r for r in prtl if col(r, "Special section").startswith("CR")]
+        # เฉพาะ CR/C เท่านั้น — CR/D (ถอนคำขอประสานงาน) และ CR/E ไม่ใช่การตีพิมพ์
+        # ที่ต้องพิจารณาทักท้วง และห้ามหลุดเข้าเครื่องคำนวณ (ข่ายใน MDB ยังพกเลข
+        # CR/C เดิมติดตัวมา ทำให้ผลดูเหมือนตีพิมพ์ CR/C รอบนี้ทั้งที่ไม่ใช่)
+        crc_portal = [r for r in prtl if col(r, "Special section").strip() == "CR/C"]
         allowed_secnums = {col(r, "Special section number").strip() for r in crc_portal}
         allowed_ids = set()
         for r in crc_portal:
